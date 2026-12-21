@@ -14,7 +14,7 @@ OpenDKR owns the record and relationship contract, default policy and portable c
 | 2. Validate | Check identity and ownership uniqueness, graph endpoints, allowed link basis, lineage cycles and the inline byte limit. | Invalid examples fail before any pack is emitted. Reference cycles terminate. |
 | 3. Assemble | Select authorized roots, follow allowed relations and emit a stable content pack. Keep links to omitted items visible. | Shared records appear once, collection children stay outside by default and discovery alone never includes a lead. |
 | 4. Exercise domains | Maintain separate Atlas, History Engine and software fixtures. Keep conditions and tests in examples/USE_CASES.md. | Each example validates independently. Competing claims retain citation context. Implementation, test binding and test result remain separable. |
-| 5. Compare | Match shared locators between two validated inputs and preserve both native IDs and incoming uses. | A changed revision, a different selector and an unversioned source remain distinguishable. No automatic merge or promotion. |
+| 5. Compare | Compare how two independently validated implementations use kinds, storage, relationships, metadata and content packs. | The catalog selects inputs and the historical view selects evidence. IDs stay scoped to each project and a lead stays outside the pack. |
 | 6. Verify and review | Run the offline suite, check schema parity and inspect the public diff for private data. Run private compatibility checks separately. | Record test results, gaps and follow-up decisions on the PR. Keep the branch unmerged for review. |
 
 ## Adoption after review

@@ -16,7 +16,7 @@ class Contract(unittest.TestCase):
         self.s=fixture('software')
 
     def test_catalog_handles_chain_and_isolate(self):
-        self.assertEqual(len(validate(self.a)),8)
+        self.assertEqual(len(validate(self.a)),7)
         self.assertEqual(ids(pack(self.a,['loose'])),['loose'])
 
     def test_collection_stays_small(self):

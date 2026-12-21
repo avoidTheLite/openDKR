@@ -1,22 +1,39 @@
-# Atlas and History Engine together
+# How Atlas and History Engine use OpenDKR
 
-**Question.** Can a catalog help a researcher reuse material while preserving disagreements about what it shows?
+**Design question.** Which decisions can the two implementations share, and which belong in a project adapter?
 
-Run from the repository root with Python 3.10 or newer. Both inputs are fictional and self-contained.
+Both use the [knowledge specification](../dkr/knowledge/policy.knowledge.md) for identity, storage references, relationships and pack selection. Each project chooses what a record means and which task starts a traversal. The two examples are synthetic, independent views. They require no shared identifiers, source URLs or application dependencies.
+
+| Decision | [Atlas catalog](atlas/knowledge.json) | [History Engine evidence](history/knowledge.json) |
+|---|---|---|
+| User task | Find inputs behind a district estimate | Inspect competing accounts of a river crossing |
+| Record boundaries | Provider, collection, dataset, selected rows, analysis, embedded unit table and a standalone notebook | Event, assertions, journal and a possible photograph |
+| Stable identity | The selected rows have their own ID and a selector into the parent database | A claim has its own ID and can change status while preserving its citations |
+| What belongs on a link? | Membership through contains and analytical lineage through derivedFrom | Which claim cites which source, its role, use and page locator |
+| What belongs on a record? | The owner, title and location of the data | The claim and its current status. The fixture stores status inline. An adapter may project it into metadata when the claim lives elsewhere. |
+| Storage | Database references for the large resource, a repository reference for the analysis, inline units | Inline assertions and external source references |
+| What is left out? | The rest of the collection and unrelated items | The unreviewed image stays outside, with its discovery link visible |
+| Project-specific check | Is coverage adequate and is retention permitted? | Does this passage support the claim in the specified context? |
+
+## Reproduce both decisions
+
+Run from the repository root with Python 3.10 or newer.
 
 ```sh
-python3 -m dkr.knowledge.compare examples/atlas/knowledge.json examples/history/knowledge.json
+python3 -m dkr.knowledge.compare examples/atlas/knowledge.json examples/history/knowledge.json --left-root estimate --right-root scene
 ```
 
-| Question | Atlas | History Engine |
-|---|---|---|
-| What is the unit of work? | Locate available resources at any scale | Evaluate a claim in the context of a source |
-| What does the example contain? | 8 records and 6 links, including a standalone notebook and a small embedded table | 5 records and 6 links, including competing claims and a candidate image |
-| What do they share? | A catalog item called journal | The same locator recorded as diary |
-| What stays local? | Collection membership and analytical lineage | Claim verdicts, source roles and page locators |
+The report counts record kinds, storage methods, relationship types, relationship bases and metadata keys independently for each document. A selected root adds its content pack membership and outgoing links. Counts describe the supplied view. They do not measure project quality or full application coverage.
 
-The result has one shared locator and one matching revision and selector pair. Atlas lists the journal as an archive holding. The History Engine cites a trip entry on page 4 as primary evidence and editorial commentary in the appendix as secondary evidence. The supported crossing and disputed closure remain distinct. A search agent can offer a single retrieval candidate while the historian can inspect both uses.
+**Atlas.** The estimate selects three of seven records. The district selector identifies the input, and the embedded table defines its units. Selecting register instead includes only the collection and lists population as outside. An agent can discover a dataset without reading all its rows.
 
-The comparison validates each document independently. It groups identical ref strings and returns the records and direct incoming links on each side. Inline data and similar titles do not create matches. Different selectors, different revisions or an explicit unversioned revision cannot produce a matching coordinate. Two installations can use different registries for the same logical database name. Confirm registry scope and revision semantics before reuse. The report never joins the graphs, downloads the content, assigns reliability or equates overlapping sources with independent corroboration.
+**History Engine.** The scene selects four of five records. Both claims cite one journal, once as a primary account and once as secondary editorial commentary. The pack keeps both roles, one journal and a visible contradiction. Selecting a claim alone need not include the surrounding event.
 
-For a focused view of the two claims, run the content pack example in [the quick start](../KNOWLEDGE.md). To rerun the comparison checks use `python3 -m unittest discover -s tests -p test_compare.py`.
+## Adapter rules
+
+1. Preserve native IDs and revisions. A physical document and its separately cited components can each have a record. Point each component at the same canonical document.
+2. Decide link meaning before mapping. In particular, an informational cross-link mapped to references will expand a pack by default. Use a narrower installation policy when such expansion is undesirable.
+3. Keep evidence status distinct from structural validity. A valid pack can contain conflicting claims or a dataset with unknown rights.
+4. Validate the projects separately. Compare how the same rules behave for the task. Never infer a shared identity from equal local IDs.
+
+The [tests](../tests/test_compare.py) check the two selections, isolated ID scopes, independent validation and source roles. The [software example](software/knowledge.json) provides a separate regression case for requirement and validation links.

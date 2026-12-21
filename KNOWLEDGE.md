@@ -11,6 +11,7 @@ python3 -m unittest discover -s tests -v
 python3 dkr/knowledge/model.py examples/atlas/knowledge.json
 python3 dkr/knowledge/model.py examples/atlas/knowledge.json estimate
 python3 dkr/knowledge/model.py examples/history/knowledge.json scene
+python3 -m dkr.knowledge.compare examples/atlas/knowledge.json examples/history/knowledge.json --left-root estimate --right-root scene
 python3 dkr/knowledge/model.py examples/software/knowledge.json APP-CSV-LIMIT-UC-001 result
 ```
 

@@ -1,79 +1,60 @@
-"""Compare two independently validated catalogs without fetching their content."""
+"""Describe how two independent OpenDKR views use the same knowledge rules."""
 import argparse
 import json
-from collections import Counter, defaultdict
+from collections import Counter
+from urllib.parse import urlsplit
 
-from .model import read, validate
+from .model import pack, read, validate
 
 
-def summarize(doc):
+def counts(values):
+    return dict(sorted(Counter(values).items()))
+
+
+def storage(record):
+    content = record["content"]
+    return urlsplit(content["ref"]).scheme if "ref" in content else "inline"
+
+
+def usage(doc, roots):
     nodes = validate(doc)
-    incoming = defaultdict(list)
-    for link in doc["links"]:
-        owner = nodes[link["from"]]
-        value = owner["content"].get("value")
-        status = owner.get("meta", {}).get("status")
-        if status is None and isinstance(value, dict):
-            status = value.get("status")
-        incoming[link["to"]].append({
-            "from": owner["id"],
-            "relation": link["rel"],
-            "basis": link["basis"],
-            "status": status,
-            "context": link.get("meta", {}),
-        })
-
-    refs = defaultdict(list)
-    for ident in sorted(nodes):
-        content = nodes[ident]["content"]
-        if "ref" in content:
-            refs[content["ref"]].append({
-                "id": ident,
-                "revision": content["revision"],
-                "selector": content.get("selector"),
-                "incoming": sorted(incoming[ident], key=lambda edge: edge["from"]),
-            })
-
-    counts = {
+    links = doc["links"]
+    connected = {link[k] for link in links for k in ("from", "to")}
+    result = {
         "records": len(nodes),
-        "links": len(doc["links"]),
-        "inline": sum("value" in r["content"] for r in nodes.values()),
-        "locators": len(refs),
-        "kinds": dict(sorted(Counter(r["kind"] for r in nodes.values()).items())),
+        "kinds": counts(r["kind"] for r in nodes.values()),
+        "storage": counts(storage(r) for r in nodes.values()),
+        "standalone": len(nodes.keys() - connected),
+        "relations": counts(link["rel"] for link in links),
+        "basis": counts(link["basis"] for link in links),
+        "record_metadata": counts(k for r in nodes.values() for k in r.get("meta", {})),
+        "link_metadata": counts(k for link in links for k in link.get("meta", {})),
     }
-    return counts, refs
+    if roots:
+        view = pack(doc, roots)
+        result["selection"] = {
+            "roots": view["roots"],
+            "included": [r["id"] for r in view["records"]],
+            "outside": view["outside"],
+            "links": view["links"],
+        }
+    return result
 
 
-def compare(left, right):
-    left_counts, a = summarize(left)
-    right_counts, b = summarize(right)
-    shared = []
-    for ref in sorted(a.keys() & b.keys()):
-        # Group by address. A database can have many selectors on either side.
-        # Never infer identity from a matching URL or a local revision label.
-        def keys(entries):
-            return {(e["revision"], e["selector"]) for e in entries
-                    if e["revision"] != "unversioned"}
-
-        common = keys(a[ref]) & keys(b[ref])
-        shared.append({
-            "ref": ref,
-            "left": a[ref],
-            "right": b[ref],
-            "matching_coordinates": [
-                {"revision": rev, "selector": selector}
-                for rev, selector in sorted(common, key=lambda x: (x[0], x[1] or ""))
-            ],
-        })
-    return {"left": left_counts, "right": right_counts, "shared_locators": shared}
+def compare(left, right, left_roots=(), right_roots=()):
+    # Each view has its own identity scope, including when IDs happen to match.
+    return {"left": usage(left, left_roots), "right": usage(right, right_roots)}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("left")
     parser.add_argument("right")
+    parser.add_argument("--left-root", action="append")
+    parser.add_argument("--right-root", action="append")
     args = parser.parse_args()
     try:
-        print(json.dumps(compare(read(args.left), read(args.right)), indent=2))
+        report = compare(read(args.left), read(args.right), args.left_root, args.right_root)
+        print(json.dumps(report, indent=2))
     except (ValueError, TypeError, OSError) as err:
         parser.error(str(err))

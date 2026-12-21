@@ -75,16 +75,6 @@
         "ref": "repo://catalog/notes.txt",
         "revision": "demo-1"
       }
-    },
-    {
-      "id": "journal",
-      "domain": "atlas",
-      "kind": "artifact",
-      "title": "Digitized journal",
-      "content": {
-        "ref": "https://archive.example.org/journal",
-        "revision": "demo-1"
-      }
     }
   ],
   "links": [
@@ -116,12 +106,6 @@
       "from": "estimate",
       "rel": "references",
       "to": "units",
-      "basis": "declared"
-    },
-    {
-      "from": "provider",
-      "rel": "contains",
-      "to": "journal",
       "basis": "declared"
     }
   ]
