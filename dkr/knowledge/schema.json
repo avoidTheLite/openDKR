@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenDKR default knowledge profile",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "0.1"
+    },
+    "records": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+          },
+          "kind": {
+            "enum": [
+              "source",
+              "collection",
+              "dataset",
+              "subset",
+              "item",
+              "entity",
+              "assertion",
+              "annotation",
+              "analysis",
+              "assessment",
+              "requirement",
+              "validation",
+              "decision",
+              "artifact",
+              "gap"
+            ]
+          },
+          "domain": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "title": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "content": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "ref": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "revision": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "selector": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "ref",
+                  "revision"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {}
+                },
+                "required": [
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "meta": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "domain",
+          "title",
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+          },
+          "rel": {
+            "enum": [
+              "contains",
+              "references",
+              "derivedFrom",
+              "supports",
+              "contradicts",
+              "implements",
+              "validates",
+              "describes",
+              "requires"
+            ]
+          },
+          "basis": {
+            "enum": [
+              "declared",
+              "derived",
+              "discovered"
+            ]
+          },
+          "meta": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "rel",
+          "basis"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "records",
+    "links"
+  ],
+  "additionalProperties": false
+}
