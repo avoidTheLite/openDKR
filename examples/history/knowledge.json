@@ -1,0 +1,106 @@
+{
+  "version": "0.1",
+  "records": [
+    {
+      "id": "scene",
+      "domain": "history",
+      "kind": "entity",
+      "title": "River crossing",
+      "content": {
+        "value": {
+          "period": "spring"
+        }
+      }
+    },
+    {
+      "id": "diary",
+      "domain": "history",
+      "kind": "source",
+      "title": "Travel journal",
+      "content": {
+        "ref": "https://archive.example.org/journal",
+        "revision": "demo-1"
+      }
+    },
+    {
+      "id": "crossing",
+      "domain": "history",
+      "kind": "assertion",
+      "title": "The ferry crossed",
+      "content": {
+        "value": {
+          "status": "supported"
+        }
+      }
+    },
+    {
+      "id": "closure",
+      "domain": "history",
+      "kind": "assertion",
+      "title": "The ferry remained closed",
+      "content": {
+        "value": {
+          "status": "disputed"
+        }
+      }
+    },
+    {
+      "id": "lead",
+      "domain": "history",
+      "kind": "artifact",
+      "title": "Possible additional photograph",
+      "content": {
+        "ref": "https://archive.example.org/photo",
+        "revision": "demo-1"
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": "scene",
+      "rel": "references",
+      "to": "crossing",
+      "basis": "declared"
+    },
+    {
+      "from": "scene",
+      "rel": "references",
+      "to": "closure",
+      "basis": "declared"
+    },
+    {
+      "from": "crossing",
+      "rel": "references",
+      "to": "diary",
+      "basis": "declared",
+      "meta": {
+        "role": "primary",
+        "use": "recorded trip",
+        "locator": "page 4"
+      }
+    },
+    {
+      "from": "closure",
+      "rel": "references",
+      "to": "diary",
+      "basis": "declared",
+      "meta": {
+        "role": "secondary",
+        "use": "editor commentary",
+        "locator": "appendix"
+      }
+    },
+    {
+      "from": "closure",
+      "rel": "contradicts",
+      "to": "crossing",
+      "basis": "declared"
+    },
+    {
+      "from": "scene",
+      "rel": "references",
+      "to": "lead",
+      "basis": "discovered"
+    }
+  ]
+}

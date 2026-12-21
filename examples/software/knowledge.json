@@ -1,0 +1,74 @@
+{
+  "version": "0.1",
+  "records": [
+    {
+      "id": "APP-CSV-LIMIT-UC-001",
+      "domain": "software",
+      "kind": "requirement",
+      "title": "Import rows up to the limit",
+      "content": {
+        "ref": "repo://product/domains/app/csv/limit/USE_CASES.md",
+        "revision": "demo-1",
+        "selector": "APP-CSV-LIMIT-UC-001"
+      }
+    },
+    {
+      "id": "boundary",
+      "domain": "software",
+      "kind": "validation",
+      "title": "Exercise both sides of the boundary",
+      "content": {
+        "ref": "repo://code/tests/import.py",
+        "revision": "demo-1"
+      }
+    },
+    {
+      "id": "implementation",
+      "domain": "software",
+      "kind": "artifact",
+      "title": "CSV reader",
+      "content": {
+        "ref": "repo://code/src/import.py",
+        "revision": "demo-1"
+      }
+    },
+    {
+      "id": "result",
+      "domain": "software",
+      "kind": "assessment",
+      "title": "Test execution",
+      "content": {
+        "value": {
+          "revision": "demo-1",
+          "outcome": "passed"
+        }
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": "boundary",
+      "rel": "validates",
+      "to": "APP-CSV-LIMIT-UC-001",
+      "basis": "declared"
+    },
+    {
+      "from": "implementation",
+      "rel": "implements",
+      "to": "APP-CSV-LIMIT-UC-001",
+      "basis": "declared"
+    },
+    {
+      "from": "result",
+      "rel": "derivedFrom",
+      "to": "boundary",
+      "basis": "declared"
+    },
+    {
+      "from": "result",
+      "rel": "references",
+      "to": "implementation",
+      "basis": "declared"
+    }
+  ]
+}

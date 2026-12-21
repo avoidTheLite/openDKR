@@ -1,0 +1,128 @@
+{
+  "version": "0.1",
+  "records": [
+    {
+      "id": "provider",
+      "domain": "atlas",
+      "kind": "source",
+      "title": "Civic archive",
+      "content": {
+        "ref": "https://archive.example.org/",
+        "revision": "demo-1"
+      }
+    },
+    {
+      "id": "register",
+      "domain": "atlas",
+      "kind": "collection",
+      "title": "Town registers",
+      "content": {
+        "ref": "https://archive.example.org/registers",
+        "revision": "demo-1"
+      }
+    },
+    {
+      "id": "population",
+      "domain": "atlas",
+      "kind": "dataset",
+      "title": "Annual town counts",
+      "content": {
+        "ref": "db://atlas/population",
+        "revision": "demo-1"
+      }
+    },
+    {
+      "id": "north",
+      "domain": "atlas",
+      "kind": "subset",
+      "title": "North district",
+      "content": {
+        "ref": "db://atlas/population",
+        "revision": "demo-1",
+        "selector": "district=north"
+      }
+    },
+    {
+      "id": "units",
+      "domain": "atlas",
+      "kind": "dataset",
+      "title": "Reporting units",
+      "content": {
+        "value": [
+          {
+            "key": "people",
+            "unit": "persons"
+          }
+        ]
+      }
+    },
+    {
+      "id": "estimate",
+      "domain": "atlas",
+      "kind": "analysis",
+      "title": "District estimate",
+      "content": {
+        "ref": "repo://catalog/district.csv",
+        "revision": "demo-1"
+      }
+    },
+    {
+      "id": "loose",
+      "domain": "atlas",
+      "kind": "artifact",
+      "title": "Unassociated field notebook",
+      "content": {
+        "ref": "repo://catalog/notes.txt",
+        "revision": "demo-1"
+      }
+    },
+    {
+      "id": "journal",
+      "domain": "atlas",
+      "kind": "artifact",
+      "title": "Digitized journal",
+      "content": {
+        "ref": "https://archive.example.org/journal",
+        "revision": "demo-1"
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": "provider",
+      "rel": "contains",
+      "to": "register",
+      "basis": "declared"
+    },
+    {
+      "from": "register",
+      "rel": "contains",
+      "to": "population",
+      "basis": "declared"
+    },
+    {
+      "from": "population",
+      "rel": "contains",
+      "to": "north",
+      "basis": "declared"
+    },
+    {
+      "from": "estimate",
+      "rel": "derivedFrom",
+      "to": "north",
+      "basis": "declared"
+    },
+    {
+      "from": "estimate",
+      "rel": "references",
+      "to": "units",
+      "basis": "declared"
+    },
+    {
+      "from": "provider",
+      "rel": "contains",
+      "to": "journal",
+      "basis": "declared"
+    }
+  ]
+}
