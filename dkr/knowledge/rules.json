@@ -1,0 +1,9 @@
+{
+  "version": "0.1",
+  "inlineBytes": 4096,
+  "relations": ["contains", "references", "derivedFrom", "supports", "contradicts", "implements", "validates", "describes", "requires"],
+  "acyclic": ["contains", "derivedFrom"],
+  "kinds": ["source", "collection", "dataset", "subset", "item", "entity", "assertion", "annotation", "analysis", "assessment", "requirement", "validation", "decision", "artifact", "gap"],
+  "schemes": ["https", "db", "repo"],
+  "follow": ["references", "derivedFrom", "requires"]
+}
