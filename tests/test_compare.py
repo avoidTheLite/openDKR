@@ -3,7 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from dkr.knowledge.compare import compare
-from dkr.knowledge.model import read
+from dkr.knowledge.model import RULES, pack, read
 
 
 class Comparison(unittest.TestCase):
@@ -47,3 +47,14 @@ class Comparison(unittest.TestCase):
     def test_roots_cannot_cross_between_views(self):
         with self.assertRaises(ValueError):
             compare(self.atlas, self.history, ["scene"], ["estimate"])
+
+    def test_lineage_only_is_task_specific(self):
+        narrower = dict(RULES, follow=["derivedFrom", "requires"])
+        # Keep the analysis and database selection, but references can also
+        # include essential unit definitions or evidence.
+        estimate = pack(self.atlas, ["estimate"], narrower)
+        self.assertEqual([r["id"] for r in estimate["records"]], ["estimate", "north"])
+        self.assertEqual(estimate["outside"], ["units"])
+        claims = pack(self.history, ["closure", "crossing"], narrower)
+        self.assertEqual(claims["outside"], ["diary"])
+        self.assertEqual(len(pack(self.history, ["closure", "crossing"])["records"]), 3)

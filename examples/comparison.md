@@ -37,3 +37,7 @@ The report counts record kinds, storage methods, relationship types, relationshi
 4. Validate the projects separately. Compare how the same rules behave for the task. Never infer a shared identity from equal local IDs.
 
 The [tests](../tests/test_compare.py) check the two selections, isolated ID scopes, independent validation and source roles. The [software example](software/knowledge.json) provides a separate regression case for requirement and validation links.
+
+## When a smaller pack loses information
+
+A policy following only derivedFrom and requires keeps the district data selection but omits its units. Applied to the two historical claims, it omits their journal. The links remain visible in outside. Use the smaller selection for inspecting lineage. Use the default for interpreting values or reviewing evidence. Before narrowing a policy, test for the specific inputs the task requires.
